@@ -133,13 +133,9 @@
   }
   .lang-btn:active{transform:translateY(0px) scale(.98);}
   .lang-flag{
-    font-weight:800;
-    font-size:13px;
-    letter-spacing:.08em;
-    background:linear-gradient(90deg,var(--gold-1),var(--gold-2));
-    -webkit-background-clip:text;
-    background-clip:text;
-    color:transparent;
+    font-size:26px;
+    line-height:1;
+    filter:drop-shadow(0 3px 6px #00000055);
   }
   .lang-name{
     font-size:14px;
@@ -206,6 +202,9 @@
   .lang-pill-row::-webkit-scrollbar{display:none;}
   .lang-pill{
     flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:6px;
     font-size:11.5px;
     font-weight:800;
     padding:7px 13px;
@@ -216,6 +215,7 @@
     cursor:pointer;
     letter-spacing:.03em;
   }
+  .lang-pill .flag-emoji{font-size:15px; line-height:1;}
   .lang-pill.active{
     background:linear-gradient(90deg,var(--gold-1),var(--gold-2));
     color:#3a1a63;
@@ -414,6 +414,7 @@
 <script>
 const DATA = JSON.parse(document.getElementById('policyData').textContent);
 const LANG_ORDER = ['en','es','pt','fil','uk','ru'];
+const FLAG_EMOJI = { en:'🇬🇧', es:'🇪🇸', pt:'🇧🇷', fil:'🇵🇭', uk:'🇺🇦', ru:'🇷🇺' };
 let currentLang = 'en';
 
 const langScreen = document.getElementById('langScreen');
@@ -428,7 +429,7 @@ function buildLangGrid(){
     const d = DATA[code];
     const btn = document.createElement('button');
     btn.className = 'lang-btn';
-    btn.innerHTML = `<span class="lang-flag">${d.flag}</span><span class="lang-name">${d.label}</span>`;
+    btn.innerHTML = `<span class="lang-flag">${FLAG_EMOJI[code]}</span><span class="lang-name">${d.label}</span>`;
     btn.addEventListener('click', ()=>{ selectLang(code); showHub(); });
     langGrid.appendChild(btn);
   });
@@ -440,7 +441,7 @@ function buildLangPills(){
     const d = DATA[code];
     const pill = document.createElement('button');
     pill.className = 'lang-pill' + (code===currentLang ? ' active' : '');
-    pill.textContent = d.flag;
+    pill.innerHTML = `<span class="flag-emoji">${FLAG_EMOJI[code]}</span><span>${d.flag}</span>`;
     pill.title = d.label;
     pill.addEventListener('click', ()=>{ selectLang(code); });
     langPillRow.appendChild(pill);
